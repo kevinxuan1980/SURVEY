@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>变革健康度诊断 | PCT Assessment</title>
+    <meta name="description" content="基于Prosci Change Triangle (PCT) 模型的变革健康度自检工具，评估成功、领导/发起、项目管理和变革管理四个关键维度。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <polygon points="20,2 38,32 2,32" stroke="url(#logoGrad)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+                        <circle cx="20" cy="22" r="6" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6ee7b7"/>
+                                <stop offset="100%" stop-color="#3b82f6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-title">变革健康度诊断</h1>
+                    <p class="logo-subtitle">Prosci Change Triangle Assessment</p>
+                </div>
+            </div>
+            <div class="header-progress" id="headerProgress">
+                <div class="progress-info">
+                    <span id="progressLabel">完成进度</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Intro Section -->
+        <section class="intro-section" id="introSection">
+            <div class="intro-card glass-card">
+                <div class="intro-badge">PCT 模型</div>
+                <h2 class="intro-title">Prosci Change Triangle</h2>
+                <p class="intro-desc">
+                    PCT 模型是一个简单但功能强大的框架，用于了解任何成功的变革工作的四个关键方面。
+                    PCT 评估可用于通过及时评估项目在四个关键层面的运行状况来定位达成项目的成功目前所处的位置。
+                </p>
+                <div class="dimension-cards">
+                    <div class="dim-card" data-dim="success">
+                        <div class="dim-icon">🎯</div>
+                        <h3>成功</h3>
+                        <p>明确倡议的目的或宗旨</p>
+                    </div>
+                    <div class="dim-card" data-dim="leadership">
+                        <div class="dim-icon">👑</div>
+                        <h3>领导/发起</h3>
+                        <p>提供策略、方向和指引</p>
+                    </div>
+                    <div class="dim-card" data-dim="project">
+                        <div class="dim-icon">📋</div>
+                        <h3>项目管理</h3>
+                        <p>设计、开发和交付解决方案</p>
+                    </div>
+                    <div class="dim-card" data-dim="change">
+                        <div class="dim-icon">🔄</div>
+                        <h3>变革管理</h3>
+                        <p>使人们参与、采用和使用解决方案</p>
+                    </div>
+                </div>
+                <div class="name-input-group">
+                    <label class="name-label" for="userName">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>请输入您的姓名</span>
+                    </label>
+                    <input type="text" id="userName" class="name-input" placeholder="请输入姓名后开始诊断" autocomplete="name" required>
+                </div>
+                <div class="rating-legend">
+                    <h4>评分等级说明</h4>
+                    <div class="legend-items">
+                        <span class="legend-item"><em>1</em> 不足</span>
+                        <span class="legend-item"><em>2</em> 有差距</span>
+                        <span class="legend-item"><em>3</em> 基本达标</span>
+                        <span class="legend-item"><em>4</em> 还行</span>
+                        <span class="legend-item"><em>5</em> 优秀</span>
+                    </div>
+                </div>
+                <button class="btn-start" id="btnStart" onclick="startAssessment()">
+                    <span>开始诊断</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Assessment Form -->
+        <section class="assessment-section hidden" id="assessmentSection">
+            <form id="assessmentForm" onsubmit="handleSubmit(event)">
+                <!-- Dimension Tabs -->
+                <div class="dim-tabs" id="dimTabs">
+                    <button type="button" class="dim-tab active" data-index="0" onclick="switchDimension(0)">
+                        <span class="tab-icon">🎯</span>
+                        <span class="tab-label">成功</span>
+                        <span class="tab-progress" id="tabProgress0">0/10</span>
+                    </button>
+                    <button type="button" class="dim-tab" data-index="1" onclick="switchDimension(1)">
+                        <span class="tab-icon">👑</span>
+                        <span class="tab-label">领导/发起</span>
+                        <span class="tab-progress" id="tabProgress1">0/10</span>
+                    </button>
+                    <button type="button" class="dim-tab" data-index="2" onclick="switchDimension(2)">
+                        <span class="tab-icon">📋</span>
+                        <span class="tab-label">项目管理</span>
+                        <span class="tab-progress" id="tabProgress2">0/10</span>
+                    </button>
+                    <button type="button" class="dim-tab" data-index="3" onclick="switchDimension(3)">
+                        <span class="tab-icon">🔄</span>
+                        <span class="tab-label">变革管理</span>
+                        <span class="tab-progress" id="tabProgress3">0/10</span>
+                    </button>
+                </div>
+
+                <!-- Dimension Panels -->
+                <div class="dim-panels" id="dimPanels">
+                    <!-- Panels will be generated by JS -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="form-nav">
+                    <button type="button" class="btn-nav btn-prev" id="btnPrev" onclick="prevDimension()" disabled>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                        <span>上一维度</span>
+                    </button>
+                    <button type="button" class="btn-nav btn-next" id="btnNext" onclick="nextDimension()">
+                        <span>下一维度</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button type="submit" class="btn-submit hidden" id="btnSubmit">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>提交诊断</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="resultsSection">
+            <div class="results-container">
+                <div class="results-header glass-card">
+                    <h2 class="results-title">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        诊断结果
+                    </h2>
+                    <p class="results-subtitle">基于 PCT 模型的变革健康度雷达分析</p>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Radar Chart -->
+                    <div class="radar-card glass-card">
+                        <h3 class="card-title">维度均值雷达图</h3>
+                        <div class="radar-wrapper">
+                            <canvas id="radarCanvas" width="500" height="500"></canvas>
+                        </div>
+                        <div class="radar-legend" id="radarLegend"></div>
+                    </div>
+
+                    <!-- Score Cards -->
+                    <div class="score-cards" id="scoreCards">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Detail Table -->
+                <div class="detail-card glass-card">
+                    <h3 class="card-title">各维度详细评分</h3>
+                    <div class="detail-table-wrapper" id="detailTable">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommend-card glass-card" id="recommendCard">
+                    <h3 class="card-title">改善建议</h3>
+                    <div id="recommendations"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn-action btn-export" onclick="exportToCSV()">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>导出 CSV</span>
+                    </button>
+                    <button class="btn-action btn-export-json" onclick="exportToJSON()">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>导出 JSON</span>
+                    </button>
+                    <button class="btn-action" onclick="window.print()">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        <span>打印报告</span>
+                    </button>
+                    <button class="btn-action btn-restart" onclick="restartAssessment()">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                        <span>重新诊断</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast">
+        <span class="toast-icon">⚠️</span>
+        <span class="toast-msg" id="toastMsg"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
